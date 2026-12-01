@@ -1,10 +1,10 @@
 title: $:/changenotes/5.5.0/#9872
-description: Preserve additional blank lines as paragraph nodes
+description: Preserve additional blank lines as line breaks
 release: 5.5.0
 tags: $:/tags/ChangeNote
 change-type: feature
 change-category: widget
-github-links: https://github.com/TiddlyWiki/TiddlyWiki5/pull/9872
-github-contributors: linonetwo
+github-links: https://github.com/TiddlyWiki/TiddlyWiki5/pull/9872 https://github.com/TiddlyWiki/TiddlyWiki5/issues/9871
+github-contributors: linonetwo pmario
 
-WikiText can optionally preserve additional blank lines as empty paragraph nodes, including leading and trailing blank lines and blank lines following block elements or inside containers. Each empty paragraph has a distinct source anchor, with support for LF and CRLF line endings. Enable this with the `preserveBlankLines` parser option or `$:/config/Parser/PreserveBlankLines`; the default parsing behaviour is unchanged. Vanilla gives the empty paragraphs visible height. Serializer support is maintained in the WikiText Serialize plugin.
+WikiText can optionally preserve additional blank lines as `<br>` nodes with rule `blankline`, including leading and trailing blank lines and blank lines following block elements or inside containers, so `A`, two blank lines and `B` render as `<p>A</p><br><p>B</p>`. Each node has a distinct source anchor, with support for LF and CRLF line endings. Enable this with the `preserveBlankLines` parser option or `$:/config/Parser/PreserveBlankLines`; the default parsing behaviour is unchanged. Vanilla drops the top margin of a paragraph after a `<br>`, so each blank line adds exactly one line. Serializer support is maintained in the WikiText Serialize plugin. See [[Hidden Setting: Preserve Blank Lines]].
