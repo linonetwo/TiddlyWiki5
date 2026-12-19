@@ -47,9 +47,7 @@ var WikiParser = function(type,text,options) {
 	this.configTrimWhiteSpace = options.configTrimWhiteSpace !== undefined ? options.configTrimWhiteSpace : false;
 	// Parser mode
 	this.parseAsInline = options.parseAsInline;
-	// sourceTitle: title of the tiddler whose text is being parsed.
-	// Stored on the parser and later passed to wiki.makeWidget() so that
-	// inline widgets (e.g. wikitext checkboxes) know which tiddler to modify.
+	// Title of the tiddler whose text is parsed, so a checkbox can write its click back
 	this.sourceTitle = options.sourceTitle;
 	// Set current parse position
 	this.pos = 0;
@@ -122,13 +120,21 @@ WikiParser.prototype.loadRemoteTiddler = function(url) {
 };
 
 /*
+Apply the WikiParserRules config tiddlers to a set of rule classes.
+
+A rule can export "flags", an array of names for parts of the rule that can be switched off individually
+A rule is removed altogether if it is disabled by its own name, or if all of its flags are disabled
 */
 WikiParser.prototype.setupRules = function(proto,configPrefix) {
-	var self = this;
 	if(!$tw.safeMode) {
-		$tw.utils.each(proto,function(object,name) {
-			if(self.wiki.getTiddlerText(configPrefix + name,"enable") !== "enable") {
+		const isDisabled = (name) => this.wiki.getTiddlerText(configPrefix + name,"enable") !== "enable";
+		$tw.utils.each(proto,(RuleClass,name) => {
+			const flags = RuleClass.prototype.flags || [],
+				disabledFlags = flags.filter(isDisabled);
+			if(isDisabled(name) || (flags.length > 0 && disabledFlags.length === flags.length)) {
 				delete proto[name];
+			} else if(disabledFlags.length > 0) {
+				RuleClass.prototype.disabledFlags = disabledFlags;
 			}
 		});
 	}
@@ -468,7 +474,7 @@ WikiParser.prototype.parseClasses = function() {
 /*
 Amend the rules used by this instance of the parser
 	type: `only` keeps just the named rules, `except` keeps all but the named rules
-	names: array of rule names
+	names: array of rule names or flag names
 */
 WikiParser.prototype.amendRules = function(type,names) {
 	names = names || [];
@@ -484,7 +490,21 @@ WikiParser.prototype.amendRules = function(type,names) {
 	// Define a function to process each of our rule arrays
 	var processRuleArray = function(ruleArray) {
 		for(var t=ruleArray.length-1; t>=0; t--) {
-			if((names.indexOf(ruleArray[t].rule.name) === -1) === target) {
+			const ruleInfo = ruleArray[t],
+				rule = ruleInfo.rule,
+				isNamed = names.includes(rule.name);
+			if(!isNamed && rule.flags) {
+				// The rule was not named as a whole so apply the pragma to its flags
+				const wasDisabled = rule.disabledFlags || [],
+					nowDisabled = rule.flags.filter((flag) => wasDisabled.includes(flag) || names.includes(flag) !== target);
+				if(nowDisabled.length === rule.flags.length) {
+					ruleArray.splice(t,1);
+				} else if(nowDisabled.length > wasDisabled.length) {
+					rule.disabledFlags = nowDisabled;
+					// The cached match was found before this change so make the rule search again
+					ruleInfo.matchIndex = -1;
+				}
+			} else if(isNamed !== target) {
 				ruleArray.splice(t,1);
 			}
 		}
