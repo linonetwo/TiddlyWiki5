@@ -5,7 +5,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/prosemirror-model.js",
-				"module-alias": "prosemirror-model",
+				"module-aliases": "prosemirror-model",
 				"module-type": "library"
 			}
 		},{
@@ -13,7 +13,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/prosemirror-state.js",
-				"module-alias": "prosemirror-state",
+				"module-aliases": "prosemirror-state",
 				"module-type": "library"
 			}
 		},{
@@ -21,7 +21,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/prosemirror-view.js",
-				"module-alias": "prosemirror-view",
+				"module-aliases": "prosemirror-view",
 				"module-type": "library"
 			}
 		},{
@@ -36,7 +36,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/prosemirror-flat-list.js",
-				"module-alias": "prosemirror-flat-list",
+				"module-aliases": "prosemirror-flat-list",
 				"module-type": "library"
 			}
 		},{
@@ -51,7 +51,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/prosemirror-schema-basic.js",
-				"module-alias": "prosemirror-schema-basic",
+				"module-aliases": "prosemirror-schema-basic",
 				"module-type": "library"
 			}
 		},{
@@ -59,7 +59,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/orderedmap.js",
-				"module-alias": "orderedmap",
+				"module-aliases": "orderedmap",
 				"module-type": "library"
 			}
 		},{
@@ -67,7 +67,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/prosemirror-transform.js",
-				"module-alias": "prosemirror-transform",
+				"module-aliases": "prosemirror-transform",
 				"module-type": "library"
 			}
 		},{
@@ -75,7 +75,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/prosemirror-keymap.js",
-				"module-alias": "prosemirror-keymap",
+				"module-aliases": "prosemirror-keymap",
 				"module-type": "library"
 			}
 		},{
@@ -83,7 +83,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/prosemirror-history.js",
-				"module-alias": "prosemirror-history",
+				"module-aliases": "prosemirror-history",
 				"module-type": "library"
 			}
 		},{
@@ -91,7 +91,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/prosemirror-commands.js",
-				"module-alias": "prosemirror-commands",
+				"module-aliases": "prosemirror-commands",
 				"module-type": "library"
 			}
 		},{
@@ -99,7 +99,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/prosemirror-dropcursor.js",
-				"module-alias": "prosemirror-dropcursor",
+				"module-aliases": "prosemirror-dropcursor",
 				"module-type": "library"
 			}
 		},{
@@ -107,7 +107,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/prosemirror-gapcursor.js",
-				"module-alias": "prosemirror-gapcursor",
+				"module-aliases": "prosemirror-gapcursor",
 				"module-type": "library"
 			}
 		},{
@@ -115,7 +115,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/prosemirror-inputrules.js",
-				"module-alias": "prosemirror-inputrules",
+				"module-aliases": "prosemirror-inputrules",
 				"module-type": "library"
 			}
 		},{
@@ -123,7 +123,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/w3c-keyname.js",
-				"module-alias": "w3c-keyname",
+				"module-aliases": "w3c-keyname",
 				"module-type": "library"
 			}
 		},{
@@ -131,7 +131,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/rope-sequence.js",
-				"module-alias": "rope-sequence",
+				"module-aliases": "rope-sequence",
 				"module-type": "library"
 			}
 		},{
@@ -139,7 +139,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/prosemirror-safari-ime-span.js",
-				"module-alias": "prosemirror-safari-ime-span",
+				"module-aliases": "prosemirror-safari-ime-span",
 				"module-type": "library"
 			}
 		},{
@@ -147,7 +147,7 @@
 			"fields": {
 				"type": "application/javascript",
 				"title": "$:/plugins/tiddlywiki/prosemirror/lib/prosemirror-tables.js",
-				"module-alias": "prosemirror-tables",
+				"module-aliases": "prosemirror-tables",
 				"module-type": "library"
 			}
 		},{
