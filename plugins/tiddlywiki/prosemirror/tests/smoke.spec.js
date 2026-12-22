@@ -2,8 +2,21 @@ const { test, expect } = require("@playwright/test");
 const { loadTestPage } = require("./helpers.js");
 
 test.describe("ProseMirror Editor - Smoke Tests", () => {
-	test("should load TiddlyWiki and render ProseMirror editors", async ({ page }) => {
+	test("renders ProseMirror editors even when ordinary tiddlers use package names", async ({page}) => {
+		const packages = require("../vendor-manifest.json").artifacts
+			.filter((artifact) => artifact.destination.endsWith(".cjs"))
+			.map((artifact) => artifact.package);
+		await page.addInitScript((names) => {
+			window.$tw = {preloadTiddlers: names.map((title) => ({title,text: "Personal notes"}))};
+		},packages);
 		await loadTestPage(page);
+		const failures = await page.evaluate((names) => names.filter((name) => {
+			const title = "$:/plugins/tiddlywiki/prosemirror/lib/" + name + ".js";
+			return $tw.wiki.getTiddlerText(name) !== "Personal notes" ||
+				$tw.modules.titles[name] !== undefined ||
+				$tw.modules.execute(name) !== $tw.modules.execute(title);
+		}),packages);
+		expect(failures).toEqual([]);
 		await expect(page.locator(".tc-site-title")).toHaveText("TiddlyWiki5");
 
 		const availableWidgets = await page.evaluate(() => {
